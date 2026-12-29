@@ -3,19 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#f5f2ec" media="(prefers-color-scheme:light)">
-<meta name="theme-color" content="#151412" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#f6f1e9" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#1b0f13" media="(prefers-color-scheme:dark)">
 <title>set.on label — HQ</title>
 <meta name="description" content="Ruang kerja tim set.on label: proyek, tugas, pesan, dan jadwal.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500;1,600&family=Jost:wght@400;500;600&display=swap">
 <style>
 :root{
-  --bg:#f5f2ec;--card:#fffdf9;--ink:#1b1a17;--mute:#77726a;--line:#e3ded4;--soft:#ece7de;
-  --acc:#c2410c;--acc-soft:#fbe9df;--ok:#3f7d4e;--bad:#b42318;--bad-soft:#fde8e6;
-  --r:12px;--shadow:0 1px 2px rgba(27,26,23,.05),0 6px 20px rgba(27,26,23,.05);
+  --bg:#f6f1e9;--card:#fffdf8;--ink:#33191f;--mute:#7d6b66;--line:#e7ddd0;--soft:#efe7db;
+  --acc:#6b1f33;--on-acc:#fbf4ea;--acc-soft:#f3dcdd;--ok:#6f8560;--bad:#b3261e;--bad-soft:#fbe4e0;
+  --serif:"Cormorant Garamond","Iowan Old Style",Georgia,serif;--sans:Jost,-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;
+  --r:10px;--shadow:0 1px 2px rgba(51,25,31,.05),0 8px 24px rgba(51,25,31,.05);
 }
 @media (prefers-color-scheme:dark){:root{
-  --bg:#151412;--card:#1e1d1a;--ink:#f1ede5;--mute:#9c968b;--line:#33302b;--soft:#292723;
-  --acc:#f08a55;--acc-soft:#3a2418;--ok:#7cc08c;--bad:#f1766b;--bad-soft:#3b1d1a;
+  --bg:#1b0f13;--card:#27171c;--ink:#f4eadf;--mute:#b39e9c;--line:#3d282e;--soft:#321f25;
+  --acc:#e7aab4;--on-acc:#2a1218;--acc-soft:#4a2530;--ok:#a9c097;--bad:#f28b7d;--bad-soft:#4a1f1c;
   --shadow:0 1px 2px rgba(0,0,0,.3);
 }}
 *{box-sizing:border-box}
@@ -176,13 +180,33 @@ dialog .bar{margin-top:18px}
 
 @media (max-width:640px){
   .stats{grid-template-columns:repeat(2,1fr)}
-  h1{font-size:24px}
+  h1{font-size:32px}
   .day{grid-template-columns:1fr;gap:4px}
   .todo{flex-wrap:wrap}
   .todo .tt{flex-basis:calc(100% - 30px)}
 }
-body.auth{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250' fill='none' stroke='%238d8578' stroke-opacity='.34' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(14 12) rotate(-12 12 12)'%3E%3Cpath d='M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-1 2-7 2-8 0Z'/%3E%3C/g%3E%3Cg transform='translate(84 6) rotate(10 12 12)'%3E%3Cpath d='M12 8c0-2 2-1.6 2-3.2a2 2 0 1 0-4 0M12 8l-8.6 6.4A1 1 0 0 0 4 16.2h16a1 1 0 0 0 .6-1.8Z'/%3E%3C/g%3E%3Cg transform='translate(150 20) rotate(-6 12 12)'%3E%3Cpath d='M9 3v3L7 9l2 2-4 10h14l-4-10 2-2-2-3V3M9 6c1 2 5 2 6 0'/%3E%3C/g%3E%3Cg transform='translate(48 70) rotate(14 12 12)'%3E%3Cpath d='M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/g%3E%3Cg transform='translate(118 78) rotate(-20 12 12)'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.5 8 21 19M8.5 16 21 5'/%3E%3C/g%3E%3Cg transform='translate(178 92) rotate(8 12 12)'%3E%3Cpath d='M3 18v-6l5 1 5 3 7 1a1 1 0 0 1 1 1v2H3ZM8 13l-1 2M11 14.6l-1 2'/%3E%3C/g%3E%3Cg transform='translate(10 132) rotate(8 12 12)'%3E%3Cpath d='M7 3h10l1 18h-4.5L12 9l-1.5 12H6ZM7 6h10'/%3E%3C/g%3E%3Cg transform='translate(78 142) rotate(0 12 12)'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Ccircle cx='10' cy='10' r='.8'/%3E%3Ccircle cx='14' cy='10' r='.8'/%3E%3Ccircle cx='10' cy='14' r='.8'/%3E%3Ccircle cx='14' cy='14' r='.8'/%3E%3C/g%3E%3Cg transform='translate(140 150) rotate(16 12 12)'%3E%3Cpath d='M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-1 2-7 2-8 0Z'/%3E%3C/g%3E%3Cg transform='translate(196 170) rotate(-14 12 12)'%3E%3Cpath d='M12 8c0-2 2-1.6 2-3.2a2 2 0 1 0-4 0M12 8l-8.6 6.4A1 1 0 0 0 4 16.2h16a1 1 0 0 0 .6-1.8Z'/%3E%3C/g%3E%3Cg transform='translate(212 30) rotate(-8 12 12)'%3E%3Cpath d='M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/g%3E%3Cg transform='translate(44 196) rotate(10 12 12)'%3E%3Cpath d='M9 3v3L7 9l2 2-4 10h14l-4-10 2-2-2-3V3M9 6c1 2 5 2 6 0'/%3E%3C/g%3E%3Cg transform='translate(190 214) rotate(18 12 12)'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.5 8 21 19M8.5 16 21 5'/%3E%3C/g%3E%3Cg transform='translate(104 208) rotate(-10 12 12)'%3E%3Cpath d='M3 18v-6l5 1 5 3 7 1a1 1 0 0 1 1 1v2H3ZM8 13l-1 2M11 14.6l-1 2'/%3E%3C/g%3E%3C/svg%3E");background-size:250px}
-body.auth .top{background:var(--bg)}
+/* ---- brand set.on label ---- */
+body{font-family:var(--sans)}
+h1,h2,h3,.brand{font-family:var(--serif)}
+h1{font-style:italic;font-weight:500;font-size:42px;letter-spacing:-.01em}
+h2{font-style:italic;font-weight:600;font-size:24px;letter-spacing:0}
+h3{font-style:italic;font-weight:600;font-size:20px}
+.proj h3{font-size:25px}.col .list-h h2{font-size:21px}dialog h3{font-size:24px}
+.brand{font-style:italic;font-weight:600;font-size:28px;letter-spacing:0}
+.brand span{font-family:var(--sans);font-style:normal;font-size:10px;letter-spacing:.34em;font-weight:500}
+.eyebrow{letter-spacing:.24em;font-weight:500}
+.stat b{font-family:var(--sans);font-size:30px;font-weight:500;letter-spacing:-.01em}
+.col .list-h h2{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.col .list-h .btn{padding:4px 6px}
+.btn{border-radius:6px;font-weight:500;letter-spacing:.02em}
+.btn.primary{background:var(--acc);border-color:var(--acc);color:var(--on-acc)}
+.btn.primary:hover{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+nav a{border-radius:6px}nav a.on{background:var(--acc);color:var(--on-acc)}
+.seg{border-radius:8px}.seg button{border-radius:6px}.seg button.on{background:var(--acc);color:var(--on-acc)}
+.mention.me{color:var(--on-acc)}
+.newproj,.newcol{font-family:var(--serif);font-style:italic;font-size:19px;font-weight:500}
+body.auth{background-color:#5a1a2b;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250' fill='none' stroke='%23f4e9dc' stroke-opacity='.2' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(14 12) rotate(-12 12 12)'%3E%3Cpath d='M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-1 2-7 2-8 0Z'/%3E%3C/g%3E%3Cg transform='translate(84 6) rotate(10 12 12)'%3E%3Cpath d='M12 8c0-2 2-1.6 2-3.2a2 2 0 1 0-4 0M12 8l-8.6 6.4A1 1 0 0 0 4 16.2h16a1 1 0 0 0 .6-1.8Z'/%3E%3C/g%3E%3Cg transform='translate(150 20) rotate(-6 12 12)'%3E%3Cpath d='M9 3v3L7 9l2 2-4 10h14l-4-10 2-2-2-3V3M9 6c1 2 5 2 6 0'/%3E%3C/g%3E%3Cg transform='translate(48 70) rotate(14 12 12)'%3E%3Cpath d='M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/g%3E%3Cg transform='translate(118 78) rotate(-20 12 12)'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.5 8 21 19M8.5 16 21 5'/%3E%3C/g%3E%3Cg transform='translate(178 92) rotate(8 12 12)'%3E%3Cpath d='M3 18v-6l5 1 5 3 7 1a1 1 0 0 1 1 1v2H3ZM8 13l-1 2M11 14.6l-1 2'/%3E%3C/g%3E%3Cg transform='translate(10 132) rotate(8 12 12)'%3E%3Cpath d='M7 3h10l1 18h-4.5L12 9l-1.5 12H6ZM7 6h10'/%3E%3C/g%3E%3Cg transform='translate(78 142) rotate(0 12 12)'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Ccircle cx='10' cy='10' r='.8'/%3E%3Ccircle cx='14' cy='10' r='.8'/%3E%3Ccircle cx='10' cy='14' r='.8'/%3E%3Ccircle cx='14' cy='14' r='.8'/%3E%3C/g%3E%3Cg transform='translate(140 150) rotate(16 12 12)'%3E%3Cpath d='M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-1 2-7 2-8 0Z'/%3E%3C/g%3E%3Cg transform='translate(196 170) rotate(-14 12 12)'%3E%3Cpath d='M12 8c0-2 2-1.6 2-3.2a2 2 0 1 0-4 0M12 8l-8.6 6.4A1 1 0 0 0 4 16.2h16a1 1 0 0 0 .6-1.8Z'/%3E%3C/g%3E%3Cg transform='translate(212 30) rotate(-8 12 12)'%3E%3Cpath d='M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/g%3E%3Cg transform='translate(44 196) rotate(10 12 12)'%3E%3Cpath d='M9 3v3L7 9l2 2-4 10h14l-4-10 2-2-2-3V3M9 6c1 2 5 2 6 0'/%3E%3C/g%3E%3Cg transform='translate(190 214) rotate(18 12 12)'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.5 8 21 19M8.5 16 21 5'/%3E%3C/g%3E%3Cg transform='translate(104 208) rotate(-10 12 12)'%3E%3Cpath d='M3 18v-6l5 1 5 3 7 1a1 1 0 0 1 1 1v2H3ZM8 13l-1 2M11 14.6l-1 2'/%3E%3C/g%3E%3C/svg%3E");background-size:250px}
+body.auth .top{display:none}
+.login{text-align:center}.login form{text-align:left}
 nav svg{display:none}
 @media (max-width:640px){
   body{font-size:16px}
@@ -215,7 +239,7 @@ nav svg{display:none}
 </head>
 <body>
 <header class="top"><div class="top-in">
-  <a class="brand" href="#/">set<i>.</i>on <span>label</span></a>
+  <a class="brand" href="#/">Set<i>.</i>On <span>LABEL</span></a>
   <nav id="nav">
     <a href="#/" data-n=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Beranda</a>
     <a href="#/me" data-n="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Tugas Saya</a>
@@ -230,7 +254,7 @@ nav svg{display:none}
 
 <script>
 const KEY='seton-hq-v1';
-const PAL=['#c2410c','#0f766e','#7c3aed','#be185d','#1d4ed8','#4d7c0f','#b45309','#475569'];
+const PAL=['#6b1f33', '#7a8a66', '#8a6a52', '#b5677a', '#5f7f9e', '#a8853f', '#8c857b', '#3b3336'];
 const $=s=>document.querySelector(s);
 const app=$('#app'),dlg=$('#dlg');
 const uid=()=>Math.random().toString(36).slice(2,9);
@@ -255,7 +279,7 @@ function starter(){
 }
 function seed(){
   const m=[['m1','Admin'],['m2','Graha'],['m3','Elga'],['m4','Tria']].map(([id,name],i)=>({id,name,color:PAL[i]}));
-  return {me:'m1',members:m,activity:[],projects:starter(),cleared1:true,seeded2:true};
+  return {me:'m1',members:m,activity:[],projects:starter(),cleared1:true,seeded2:true,pal2:true};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
@@ -263,6 +287,7 @@ if(!S||!Array.isArray(S.projects))S=seed();
 if(!S.cleared1){S.projects=[];S.activity=[];S.cleared1=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 {const old={m2:'Desain',m3:'Produksi',m4:'Marketing'},nu={m2:'Graha',m3:'Elga',m4:'Tria'};S.members.forEach(m=>{if(old[m.id]===m.name)m.name=nu[m.id]})}
 if(!S.seeded2){starter().forEach(p=>{if(!S.projects.some(x=>x.id===p.id))S.projects.push(p)});S.seeded2=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+if(!S.pal2){const mp={'#c2410c': '#6b1f33', '#0f766e': '#7a8a66', '#7c3aed': '#8a6a52', '#be185d': '#b5677a', '#1d4ed8': '#5f7f9e', '#4d7c0f': '#a8853f', '#b45309': '#8c857b', '#475569': '#3b3336'};[...S.members,...S.projects].forEach(x=>{if(mp[x.color])x.color=mp[x.color]});S.pal2=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const AK='seton-hq-auth',PW='ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f';
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const authed=()=>M(localStorage.getItem(AK));
@@ -336,7 +361,7 @@ function vHome(){
   return `
   <p class="eyebrow">${new Date().toLocaleDateString('id-ID',{weekday:'long',day:'numeric',month:'long',year:'numeric'})}</p>
   <h1>Halo, ${esc(mName(S.me))}.</h1>
-  <p class="sub">Ini yang sedang dikerjakan tim set.on label.</p>
+  <p class="sub">Kerja rapi, hasil effortless. Ini agenda tim hari ini.</p>
   <div class="stats">
     <div class="card stat"><b>${open.length}</b><span>Tugas terbuka</span></div>
     <div class="card stat"><b>${mine}</b><span>Tugas saya</span></div>
@@ -448,8 +473,8 @@ function vTeam(){
 }
 
 function vLogin(){
-  return `<div class="login card"><div class="brand" style="font-size:28px">set<i>.</i>on <span>label</span></div>
-  <h1 style="font-size:22px;margin:18px 0 4px">Masuk</h1><p class="sub" style="margin-bottom:8px">Gunakan nama Anda sebagai ID.</p>
+  return `<div class="login card"><div class="brand" style="font-size:44px">Set<i>.</i>On</div><p class="eyebrow" style="margin:0 0 4px">Label</p>
+  <p class="sub" style="margin:14px 0 8px">Your daily style. Masuk dengan nama Anda.</p>
   <form data-f="login"><label for="lg_id">ID</label><input type="text" id="lg_id" name="id" autocomplete="username" autocapitalize="none" required>
   <label for="lg_pw">Kata sandi</label><input type="password" id="lg_pw" name="pw" autocomplete="current-password" required>
   <p class="err" id="lg_err" role="alert"></p><button class="btn primary" style="width:100%">Masuk</button></form></div>`;
