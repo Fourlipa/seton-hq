@@ -244,15 +244,25 @@ const fDay=s=>dObj(s).toLocaleDateString('id-ID',{weekday:'long'});
 const fTime=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'});
 const rel=s=>s===today()?'Hari ini':s===plus(1)?'Besok':fDate(s);
 
+function starter(){
+  const mk=(id,name,desc,c,cols)=>({id,name,desc,color:PAL[c],lists:cols.map((n,i)=>({id:id+'-'+i,name:n,todos:[]})),messages:[],events:[]});
+  return [
+    mk('konten','Content Lab','Dapur ide set.on. Dari konsep, shooting, sampai tayang.',0,['Ide Liar','Digarap','Siap Tayang','Sudah Tayang']),
+    mk('iklan','Ads Engine','Mesin iklan: budget masuk, kreatif jalan, angka naik.',2,['Brief','Kreatif','Live','Evaluasi']),
+    mk('pengiriman','Ship It','Dari gudang ke tangan pelanggan. Cepat, rapi, tanpa drama.',4,['Siap Kirim','Di Jalan','Sampai','Retur']),
+    mk('kol','KOL Squad','Wajah-wajah yang bikin set.on jadi omongan.',3,['Incaran','Nego','Deal','Sudah Posting']),
+    mk('strategi','War Room','Arah, target, dan langkah besar berikutnya.',1,['Ide Besar','Direncanakan','Dijalankan','Tuntas'])];
+}
 function seed(){
   const m=[['m1','Admin'],['m2','Graha'],['m3','Elga'],['m4','Tria']].map(([id,name],i)=>({id,name,color:PAL[i]}));
-  return {me:'m1',members:m,activity:[],projects:[],cleared1:true};
+  return {me:'m1',members:m,activity:[],projects:starter(),cleared1:true,seeded2:true};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.projects))S=seed();
 if(!S.cleared1){S.projects=[];S.activity=[];S.cleared1=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 {const old={m2:'Desain',m3:'Produksi',m4:'Marketing'},nu={m2:'Graha',m3:'Elga',m4:'Tria'};S.members.forEach(m=>{if(old[m.id]===m.name)m.name=nu[m.id]})}
+if(!S.seeded2){starter().forEach(p=>{if(!S.projects.some(x=>x.id===p.id))S.projects.push(p)});S.seeded2=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 const AK='seton-hq-auth',PW='ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f';
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
 const authed=()=>M(localStorage.getItem(AK));
