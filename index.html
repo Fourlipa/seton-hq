@@ -90,16 +90,16 @@ select.inline{width:auto;padding:5px 8px;font-size:13px}
 ul.todos{list-style:none;margin:0;padding:0}
 .todo{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--soft)}
 .todo input[type=checkbox]{width:18px;height:18px;accent-color:var(--ok);flex:none;margin:0;cursor:pointer}
-.todo .tt{flex:1;text-align:left;background:none;border:0;padding:0;min-width:0;overflow-wrap:anywhere}
-.todo .tt:hover{color:var(--acc)}
-.todo.done .tt{color:var(--mute);text-decoration:line-through}
+.tt{flex:1;text-align:left;background:none;border:0;padding:0;min-width:0;overflow-wrap:anywhere}
+.tt:hover{color:var(--acc)}
+.done .tt{color:var(--mute);text-decoration:line-through}
 .todo .pj{font-size:12px;color:var(--mute);white-space:nowrap}
 .chip{display:inline-flex;align-items:center;gap:5px;font-size:12px;padding:2px 8px;border-radius:99px;background:var(--soft);color:var(--mute);white-space:nowrap;flex:none}
 .chip.late{background:var(--bad-soft);color:var(--bad);font-weight:600}
 .chip.soon{background:var(--acc-soft);color:var(--acc);font-weight:600}
 .av{display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--c,#777);color:#fff;font-size:10px;font-weight:700;flex:none}
 .av.lg{width:36px;height:36px;font-size:14px}
-.add{display:flex;gap:8px;margin-top:8px}
+.add{display:flex;gap:8px;margin-top:8px;position:relative}
 .add input{flex:1}
 .empty{color:var(--mute);padding:26px;text-align:center;border:1.5px dashed var(--line);border-radius:var(--r)}
 
@@ -126,6 +126,42 @@ ul.todos{list-style:none;margin:0;padding:0}
 .member b{flex:1}
 .note{font-size:13px;color:var(--mute);background:var(--soft);border-radius:10px;padding:12px 14px;margin-top:14px}
 
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:99px;padding:2px;background:var(--card)}
+.seg button{border:0;background:none;padding:4px 14px;border-radius:99px;font-weight:600;font-size:13px;color:var(--mute)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.board{display:flex;gap:12px;align-items:flex-start;overflow-x:auto;padding:2px 2px 14px}
+.col{flex:0 0 276px;background:var(--soft);border-radius:var(--r);padding:12px;border:1.5px solid transparent}
+.col.over{border-color:var(--acc)}
+.col .list-h h2{font-size:15px}
+.cards{display:flex;flex-direction:column;gap:8px;min-height:30px}
+.kc{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:10px;cursor:grab;box-shadow:var(--shadow)}
+.kc.dragging{opacity:.35}
+.kc .cover{display:block;width:100%;max-height:130px;object-fit:cover;border-radius:6px;margin-bottom:8px}
+.kc-t{display:flex;gap:8px;align-items:flex-start}
+.kc-t input{width:17px;height:17px;margin:2px 0 0;accent-color:var(--ok);flex:none;cursor:pointer}
+.kc-m{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;align-items:center;color:var(--mute);font-size:12px}
+.kc-m:empty{display:none}
+.newcol{flex:0 0 150px;min-height:80px;border:1.5px dashed var(--line);border-radius:var(--r);background:none;color:var(--mute);font-weight:600}
+.newcol:hover{border-color:var(--acc);color:var(--acc)}
+.mention{background:var(--acc-soft);color:var(--acc);font-weight:600;border-radius:5px;padding:0 4px}
+.mention.me{background:var(--acc);color:#fff}
+.mpop{position:absolute;z-index:20;background:var(--card);border:1px solid var(--line);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.2);padding:4px;min-width:190px}
+.mpop button{display:flex;gap:8px;align-items:center;width:100%;border:0;background:none;padding:6px 8px;border-radius:7px;text-align:left}
+.mpop button.on{background:var(--soft)}
+.att{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:8px;font-size:12.5px;color:var(--mute)}
+.thumbs{display:contents}
+.th{position:relative}
+.th img{width:64px;height:64px;object-fit:cover;border-radius:8px;display:block;border:1px solid var(--line)}
+.th button{border:0;padding:0;background:none}
+.th .x{position:absolute;top:-6px;right:-6px;width:20px;height:20px;border-radius:50%;background:var(--ink);color:var(--bg);font-size:13px;line-height:1}
+.dropping{outline:2px dashed var(--acc);outline-offset:6px;border-radius:10px}
+.imgs{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.imgs:empty{display:none}
+.im{border:0;padding:0;background:none;cursor:zoom-in}
+.im img{max-height:200px;max-width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+#lb{padding:0;border:0;background:none;width:auto;max-width:95vw;box-shadow:none}
+#lb img{max-width:95vw;max-height:90vh;display:block;border-radius:10px;cursor:zoom-out}
+dialog form{position:relative}
 dialog{border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);padding:22px;width:min(480px,calc(100vw - 32px));box-shadow:0 20px 60px rgba(0,0,0,.25)}
 dialog::backdrop{background:rgba(20,18,15,.45)}
 dialog h3{font-size:18px;margin-bottom:14px}
@@ -155,6 +191,7 @@ dialog .bar{margin-top:18px}
 </div></header>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
+<dialog id="lb" aria-label="Gambar ukuran penuh"><img alt="Gambar ukuran penuh"></dialog>
 
 <script>
 const KEY='seton-hq-v1';
@@ -206,6 +243,38 @@ const commit=()=>{save();render()};
 const da=o=>Object.entries(o).map(([k,v])=>`data-${k}="${esc(v)}"`).join(' ');
 const pct=(a,b)=>b?Math.round(a/b*100):0;
 
+/* ---------- gambar (IndexedDB) ---------- */
+const IMG={};
+const DB=new Promise(res=>{try{const r=indexedDB.open('seton-hq',1);r.onupgradeneeded=()=>r.result.createObjectStore('img');r.onsuccess=()=>res(r.result);r.onerror=()=>res(null)}catch(e){res(null)}});
+const idb=async(mode,fn)=>{const db=await DB;if(!db)return;return new Promise(res=>{const tx=db.transaction('img',mode);fn(tx.objectStore('img'));tx.oncomplete=()=>res(true);tx.onerror=tx.onabort=()=>res(false)})};
+async function loadImgs(){const db=await DB;if(!db)return;await new Promise(res=>{const st=db.transaction('img').objectStore('img'),k=st.getAllKeys(),v=st.getAll();v.onsuccess=()=>{k.result.forEach((key,i)=>IMG[key]=v.result[i]);res()};v.onerror=res})}
+function gc(){const used=new Set(),add=a=>(a||[]).forEach(i=>used.add(i));
+  S.projects.forEach(p=>{p.lists.forEach(l=>l.todos.forEach(t=>add(t.imgs)));p.messages.forEach(m=>{add(m.imgs);m.comments.forEach(c=>add(c.imgs))})});
+  Object.keys(IMG).forEach(k=>{if(!used.has(k)){delete IMG[k];idb('readwrite',s=>s.delete(k))}})}
+async function compress(file){const b=await createImageBitmap(file),k=Math.min(1,1600/Math.max(b.width,b.height)),c=document.createElement('canvas');
+  c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);return c.toDataURL('image/jpeg',.82)}
+const ids=s=>s?s.split(',').filter(Boolean):[];
+const thumbs=list=>list.filter(i=>IMG[i]).map(i=>`<span class="th"><button type="button" ${da({a:'zoom',i})}><img src="${esc(IMG[i])}" alt="Lampiran"></button><button type="button" class="x" ${da({a:'rmImg',i})} aria-label="Hapus gambar">×</button></span>`).join('');
+const att=list=>`<div class="att"><input type="hidden" name="imgs" value="${esc(list.join(','))}"><span class="thumbs">${thumbs(list)}</span><button type="button" class="btn sm" data-a="pick">+ Gambar</button><span>atau tempel (Ctrl/⌘+V) / seret gambar ke sini</span><input type="file" accept="image/*" multiple hidden></div>`;
+const setAtt=(zone,list)=>{zone.querySelector('[name=imgs]').value=list.join(',');zone.querySelector('.thumbs').innerHTML=thumbs(list)};
+async function addImgs(zone,files){const list=ids(zone.querySelector('[name=imgs]').value);
+  for(const f of files){if(!f.type.startsWith('image/'))continue;
+    try{const url=await compress(f),id=uid();IMG[id]=url;if(await idb('readwrite',s=>s.put(url,id))===false)throw 0;list.push(id)}catch(e){alert('Gambar tidak bisa disimpan: '+(f.name||'tempelan'))}}
+  if(zone.isConnected)setAtt(zone,[...new Set([...ids(zone.querySelector('[name=imgs]').value),...list])])}
+const imgsHtml=list=>`<div class="imgs">${(list||[]).filter(i=>IMG[i]).map(i=>`<button type="button" class="im" ${da({a:'zoom',i})}><img src="${esc(IMG[i])}" alt="Lampiran gambar" loading="lazy"></button>`).join('')}</div>`;
+
+/* ---------- mention ---------- */
+const reEsc=s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&');
+function rich(s){let h=esc(s);const names=S.members.map(m=>m.name).filter(Boolean).sort((a,b)=>b.length-a.length);
+  if(names.length)h=h.replace(new RegExp('@('+names.map(n=>reEsc(esc(n))).join('|')+')(?![\\w])','gi'),(m,n)=>`<span class="mention ${n.toLowerCase()===esc(mName(S.me)).toLowerCase()?'me':''}">@${n}</span>`);
+  return h}
+function myMentions(){const me=M(S.me),out=[];if(!me)return out;const re=new RegExp('@'+reEsc(me.name)+'(?![\\w])','i');
+  S.projects.forEach(p=>{p.messages.forEach(m=>{const href=`#/p/${p.id}/messages/${m.id}`;
+      if(re.test(m.body))out.push({at:m.at,who:m.author,text:m.body,href,where:m.title});
+      m.comments.forEach(c=>{if(re.test(c.body))out.push({at:c.at,who:c.author,text:c.body,href,where:m.title})})});
+    p.lists.forEach(l=>l.todos.forEach(t=>{if(re.test(t.notes||''))out.push({at:0,text:t.notes,href:`#/p/${p.id}`,where:'Tugas: '+t.title})}))});
+  return out.sort((a,b)=>b.at-a.at)}
+
 function dueChip(t){
   if(!t.due)return'';
   const c=t.done?'':t.due<today()?'late':t.due<=plus(2)?'soon':'';
@@ -214,7 +283,7 @@ function dueChip(t){
 function todoRow(p,l,t,showProj){
   return `<li class="todo ${t.done?'done':''}">
     <input type="checkbox" ${t.done?'checked':''} ${da({a:'toggle',p:p.id,l:l.id,t:t.id})} aria-label="Tandai selesai: ${esc(t.title)}">
-    <button class="tt" ${da({a:'editTodo',p:p.id,l:l.id,t:t.id})}>${esc(t.title)}${t.notes?' <span title="Ada catatan" style="color:var(--mute)">≡</span>':''}</button>
+    <button class="tt" ${da({a:'editTodo',p:p.id,l:l.id,t:t.id})}>${esc(t.title)}${t.notes?' <span title="Ada catatan" style="color:var(--mute)">≡</span>':''}${t.imgs?.length?' <span title="Ada gambar" style="color:var(--mute)">▣</span>':''}</button>
     ${showProj?`<a class="pj" href="#/p/${p.id}">${esc(p.name)}</a>`:''}
     ${t.assignee&&M(t.assignee)?`<span class="chip">${av(t.assignee)}${esc(mName(t.assignee))}</span>`:''}
     ${dueChip(t)}
@@ -261,14 +330,32 @@ function vProject(p,tab,sub){
   </div>`;
   if(tab==='messages')return head+(sub?vMessage(p,sub):vMessages(p));
   if(tab==='schedule')return head+vSchedule(p);
-  return head+`
+  const view=S.view||'board';
+  const bar=`<div class="bar" style="margin-bottom:14px"><div class="seg" role="group" aria-label="Tampilan tugas">
+    <button class="${view==='board'?'on':''}" aria-pressed="${view==='board'}" ${da({a:'view',v:'board'})}>Kanban</button><button class="${view==='list'?'on':''}" aria-pressed="${view==='list'}" ${da({a:'view',v:'list'})}>Daftar</button></div>
+    <span class="sp"></span><button class="btn" ${da({a:'newList',p:p.id})}>+ ${view==='board'?'Kolom':'Daftar tugas'} baru</button></div>`;
+  if(view==='board')return head+bar+vBoard(p);
+  return head+bar+`
   ${p.lists.map(l=>{const d=l.todos.filter(t=>t.done).length;return `<section class="card list">
     <div class="list-h"><h2>${esc(l.name)}</h2><div class="meter"><i style="width:${pct(d,l.todos.length)}%"></i></div><small>${d}/${l.todos.length}</small><span style="flex:1"></span>
       <button class="btn ghost sm" ${da({a:'editList',p:p.id,l:l.id})}>Ubah</button><button class="btn ghost sm danger" ${da({a:'delList',p:p.id,l:l.id})}>Hapus</button></div>
     <ul class="todos">${l.todos.map(t=>todoRow(p,l,t)).join('')}</ul>
     <form class="add" ${da({f:'addTodo',p:p.id,l:l.id})}><input type="text" name="title" placeholder="Tambah tugas, lalu Enter…" aria-label="Tugas baru di ${esc(l.name)}" required><button class="btn">Tambah</button></form>
-  </section>`}).join('')||'<div class="empty">Belum ada daftar tugas.</div>'}
-  <button class="btn" style="margin-top:6px" ${da({a:'newList',p:p.id})}>+ Daftar tugas baru</button>`;
+  </section>`}).join('')||'<div class="empty">Belum ada daftar tugas.</div>'}`;
+}
+function vBoard(p){
+  return `<div class="board">${p.lists.map(l=>`<section class="col" ${da({col:l.id,p:p.id})} aria-label="Kolom ${esc(l.name)}">
+    <div class="list-h"><h2>${esc(l.name)}</h2><small>${l.todos.length}</small><span style="flex:1"></span>
+      <button class="btn ghost sm" ${da({a:'editList',p:p.id,l:l.id})}>Ubah</button><button class="btn ghost sm danger" ${da({a:'delList',p:p.id,l:l.id})}>Hapus</button></div>
+    <div class="cards">${l.todos.map(t=>`<article class="kc ${t.done?'done':''}" draggable="true" ${da({card:t.id,l:l.id,p:p.id})}>
+      ${t.imgs?.[0]&&IMG[t.imgs[0]]?`<img class="cover" src="${esc(IMG[t.imgs[0]])}" alt="" draggable="false">`:''}
+      <div class="kc-t"><input type="checkbox" ${t.done?'checked':''} ${da({a:'toggle',p:p.id,l:l.id,t:t.id})} aria-label="Tandai selesai: ${esc(t.title)}">
+        <button class="tt" ${da({a:'editTodo',p:p.id,l:l.id,t:t.id})}>${esc(t.title)}</button></div>
+      <div class="kc-m">${t.assignee&&M(t.assignee)?av(t.assignee):''}${dueChip(t)}${t.notes?'<span title="Ada catatan">≡</span>':''}${t.imgs?.length>1?`<span title="Jumlah gambar">▣ ${t.imgs.length}</span>`:''}</div>
+    </article>`).join('')}</div>
+    <form class="add" ${da({f:'addTodo',p:p.id,l:l.id})}><input type="text" name="title" placeholder="Tambah kartu…" aria-label="Kartu baru di ${esc(l.name)}" required><button class="btn" aria-label="Tambah kartu">+</button></form>
+  </section>`).join('')}<button class="newcol" ${da({a:'newList',p:p.id})}>+ Kolom</button></div>
+  <p class="meta" style="margin-top:4px">Seret kartu untuk memindahkan antar kolom atau mengubah urutan. Di ponsel, buka kartu lalu ganti kolomnya.</p>`;
 }
 function vMessages(p){
   return `<div class="bar" style="margin-bottom:14px"><span class="sp"></span><button class="btn primary" ${da({a:'newMsg',p:p.id})}>+ Tulis pesan</button></div>
@@ -282,10 +369,10 @@ function vMessage(p,mid){
   return `<a class="crumb" href="#/p/${p.id}/messages">← Papan Pesan</a>
   <article class="card post"><div class="bar"><h2 style="font-size:22px">${esc(m.title)}</h2><span class="sp"></span><button class="btn ghost sm danger" ${da({a:'delMsg',p:p.id,m:m.id})}>Hapus</button></div>
     <div class="meta" style="margin-top:6px">${av(m.author)} ${esc(mName(m.author))} · ${fTime(m.at)}</div>
-    <div class="body">${esc(m.body)}</div>
+    <div class="body">${rich(m.body)}</div>${imgsHtml(m.imgs)}
     <h3 style="margin:24px 0 8px">Komentar (${m.comments.length})</h3>
-    ${m.comments.map(c=>`<div class="cmt">${av(c.author,1)}<div><div class="meta"><b style="color:var(--ink)">${esc(mName(c.author))}</b> · ${fTime(c.at)}</div><div class="body">${esc(c.body)}</div></div></div>`).join('')}
-    <form class="add" ${da({f:'addCmt',p:p.id,m:m.id})}><input type="text" name="body" placeholder="Tulis komentar…" aria-label="Komentar" required><button class="btn primary">Kirim</button></form>
+    ${m.comments.map(c=>`<div class="cmt">${av(c.author,1)}<div><div class="meta"><b style="color:var(--ink)">${esc(mName(c.author))}</b> · ${fTime(c.at)}</div><div class="body">${rich(c.body)}</div>${imgsHtml(c.imgs)}</div></div>`).join('')}
+    <form ${da({f:'addCmt',p:p.id,m:m.id})}><div class="add"><input type="text" name="body" data-m placeholder="Tulis komentar… ketik @ untuk menyebut anggota" aria-label="Komentar" autocomplete="off"><button class="btn primary">Kirim</button></div>${att([])}</form>
   </article>`;
 }
 function vSchedule(p){
@@ -300,7 +387,9 @@ function vSchedule(p){
 function vMe(){
   const mine=allTodos().filter(x=>x.t.assignee===S.me&&!x.t.done).sort((a,b)=>(a.t.due||'9').localeCompare(b.t.due||'9'));
   const done=allTodos().filter(x=>x.t.assignee===S.me&&x.t.done);
+  const men=myMentions();
   return `<h1>Tugas Saya</h1><p class="sub">${mine.length} tugas terbuka untuk ${esc(mName(S.me))}.</p>
+  ${men.length?`<h2 style="margin:0 0 10px">Menyebut Anda (${men.length})</h2><div class="card list" style="margin-bottom:26px">${men.map(x=>`<div class="act">${x.who?av(x.who):''}<div><a href="${x.href}"><b>${esc(x.where)}</b></a><div style="white-space:pre-wrap;overflow-wrap:anywhere">${rich(x.text)}</div></div>${x.at?`<time>${fTime(x.at)}</time>`:''}</div>`).join('')}</div><h2 style="margin:0 0 10px">Tugas terbuka</h2>`:''}
   ${mine.length?`<div class="card list"><ul class="todos">${mine.map(x=>todoRow(x.p,x.l,x.t,true)).join('')}</ul></div>`:'<div class="empty">Tidak ada tugas terbuka. 🎉</div>'}
   ${done.length?`<h2 style="margin:26px 0 10px">Selesai (${done.length})</h2><div class="card list"><ul class="todos">${done.map(x=>todoRow(x.p,x.l,x.t,true)).join('')}</ul></div>`:''}`;
 }
@@ -341,7 +430,8 @@ function render(){
 function form(title,fields,cb,del){
   dlg.innerHTML=`<form><h3>${esc(title)}</h3>${fields.map(f=>{
     const at=`name="${f.n}" id="f_${f.n}" ${f.req?'required':''}`;
-    const el=f.type==='textarea'?`<textarea ${at}>${esc(f.v)}</textarea>`
+    if(f.type==='images')return `<label>${esc(f.label)}</label>${att(f.v||[])}`;
+    const el=f.type==='textarea'?`<textarea ${at} ${f.m?'data-m':''}>${esc(f.v)}</textarea>`
       :f.type==='select'?`<select ${at}>${f.opts.map(([v,l])=>`<option value="${esc(v)}" ${v===f.v?'selected':''}>${esc(l)}</option>`).join('')}</select>`
       :`<input type="${f.type||'text'}" ${at} value="${esc(f.v)}">`;
     return `<label for="f_${f.n}">${esc(f.label)}</label>${el}`}).join('')}
@@ -365,38 +455,85 @@ const A={
   delList(d){const p=P(d.p),l=p.lists.find(x=>x.id===d.l);if(confirm(`Hapus daftar "${l.name}" dan ${l.todos.length} tugas di dalamnya?`)){p.lists=p.lists.filter(x=>x!==l);log(p.id,`menghapus daftar "${l.name}"`);commit()}},
   toggle(d){const {p,t}=findT(d.p,d.l,d.t);t.done=!t.done;log(p.id,`${t.done?'menyelesaikan':'membuka kembali'} "${t.title}"`);commit()},
   editTodo(d){const {p,l,t}=findT(d.p,d.l,d.t);
-    form('Detail tugas',[{n:'title',label:'Tugas',v:t.title,req:1},{n:'assignee',label:'Penanggung jawab',type:'select',v:t.assignee,opts:memberOpts()},{n:'due',label:'Tenggat',type:'date',v:t.due},{n:'notes',label:'Catatan',type:'textarea',v:t.notes}],
-      v=>{if(v.assignee!==t.assignee&&v.assignee)log(p.id,`menugaskan "${v.title}" ke ${mName(v.assignee)}`);Object.assign(t,v);commit()},
+    form('Detail tugas',[{n:'title',label:'Tugas',v:t.title,req:1},{n:'list',label:'Kolom / daftar',type:'select',v:l.id,opts:p.lists.map(x=>[x.id,x.name])},{n:'assignee',label:'Penanggung jawab',type:'select',v:t.assignee,opts:memberOpts()},{n:'due',label:'Tenggat',type:'date',v:t.due},{n:'notes',label:'Catatan (ketik @ untuk menyebut)',type:'textarea',v:t.notes,m:1},{n:'imgs',label:'Gambar',type:'images',v:t.imgs||[]}],
+      v=>{if(v.assignee!==t.assignee&&v.assignee)log(p.id,`menugaskan "${v.title}" ke ${mName(v.assignee)}`);
+        const dest=p.lists.find(x=>x.id===v.list);Object.assign(t,{title:v.title,assignee:v.assignee,due:v.due,notes:v.notes,imgs:ids(v.imgs)});
+        if(dest&&dest!==l){l.todos=l.todos.filter(x=>x!==t);dest.todos.push(t);log(p.id,`memindahkan "${t.title}" ke ${dest.name}`)}commit()},
       ()=>{l.todos=l.todos.filter(x=>x!==t);log(p.id,`menghapus tugas "${t.title}"`);commit()})},
-  newMsg(d){form('Pesan baru',[{n:'title',label:'Judul',req:1},{n:'body',label:'Isi pesan',type:'textarea',req:1}],v=>{
-    const m={id:uid(),title:v.title,body:v.body,author:S.me,at:Date.now(),comments:[]};P(d.p).messages.unshift(m);log(d.p,`menulis pesan "${m.title}"`);save();location.hash=`#/p/${d.p}/messages/${m.id}`})},
+  newMsg(d){form('Pesan baru',[{n:'title',label:'Judul',req:1},{n:'body',label:'Isi pesan (ketik @ untuk menyebut)',type:'textarea',req:1,m:1},{n:'imgs',label:'Gambar',type:'images',v:[]}],v=>{
+    const m={id:uid(),title:v.title,body:v.body,imgs:ids(v.imgs),author:S.me,at:Date.now(),comments:[]};P(d.p).messages.unshift(m);log(d.p,`menulis pesan "${m.title}"`);save();location.hash=`#/p/${d.p}/messages/${m.id}`})},
   delMsg(d){const p=P(d.p);if(confirm('Hapus pesan ini beserta komentarnya?')){p.messages=p.messages.filter(x=>x.id!==d.m);save();location.hash=`#/p/${p.id}/messages`}},
   newEvent(d){form('Acara baru',[{n:'title',label:'Nama acara',req:1},{n:'date',label:'Tanggal',type:'date',v:today(),req:1},{n:'note',label:'Keterangan'}],v=>{P(d.p).events.push({id:uid(),...v});log(d.p,`menjadwalkan "${v.title}" (${fDate(v.date)})`);commit()})},
   delEvent(d){const p=P(d.p);if(confirm('Hapus acara ini?')){p.events=p.events.filter(x=>x.id!==d.e);commit()}},
   newMember(){form('Anggota baru',[{n:'name',label:'Nama',req:1}],v=>{S.members.push({id:uid(),name:v.name,color:PAL[S.members.length%PAL.length]});commit()})},
   editMember(d){const m=M(d.m);form('Ubah anggota',[{n:'name',label:'Nama',v:m.name,req:1}],v=>{m.name=v.name;commit()})},
   delMember(d){const m=M(d.m);if(confirm(`Hapus ${m.name} dari tim? Tugasnya akan menjadi belum ditugaskan.`)){S.members=S.members.filter(x=>x!==m);allTodos().forEach(x=>{if(x.t.assignee===m.id)x.t.assignee=''});commit()}},
-  export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,2)],{type:'application/json'}));a.download=`seton-hq-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)},
+  view(d){S.view=d.v;commit()},
+  pick(d,el){el.parentNode.querySelector('input[type=file]').click()},
+  rmImg(d,el){const z=el.closest('.att');setAtt(z,ids(z.querySelector('[name=imgs]').value).filter(i=>i!==d.i))},
+  zoom(d){if(!IMG[d.i])return;$('#lb img').src=IMG[d.i];$('#lb').showModal()},
+  export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,images:IMG})],{type:'application/json'}));a.download=`seton-hq-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)},
   import(){$('#file').click()},
-  reset(){if(confirm('Hapus semua data di perangkat ini dan kembali ke data contoh? Tindakan ini tidak bisa dibatalkan.')){S=seed();commit()}}
+  reset(){if(confirm('Hapus semua data di perangkat ini dan kembali ke data contoh? Tindakan ini tidak bisa dibatalkan.')){S=seed();for(const k in IMG)delete IMG[k];idb('readwrite',s=>s.clear());commit()}}
 };
 const F={
-  addTodo(d,v){const {title}=v;P(d.p).lists.find(x=>x.id===d.l).todos.push({id:uid(),title,assignee:'',due:'',done:false,notes:''});log(d.p,`menambah tugas "${title}"`);commit();
+  addTodo(d,v){const {title}=v;if(!title)return;P(d.p).lists.find(x=>x.id===d.l).todos.push({id:uid(),title,assignee:'',due:'',done:false,notes:''});log(d.p,`menambah tugas "${title}"`);commit();
     document.querySelector(`form[data-l="${d.l}"] input`)?.focus()},
-  addCmt(d,v){const m=P(d.p).messages.find(x=>x.id===d.m);m.comments.push({author:S.me,body:v.body,at:Date.now()});log(d.p,`mengomentari "${m.title}"`);commit()}
+  addCmt(d,v){const im=ids(v.imgs);if(!v.body&&!im.length)return;const m=P(d.p).messages.find(x=>x.id===d.m);m.comments.push({author:S.me,body:v.body,imgs:im,at:Date.now()});log(d.p,`mengomentari "${m.title}"`);commit()}
 };
-document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&A[el.dataset.a])A[el.dataset.a](el.dataset)});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&A[el.dataset.a])A[el.dataset.a](el.dataset,el)});
 document.addEventListener('submit',e=>{const f=e.target.closest('[data-f]');if(!f)return;e.preventDefault();
-  const v=Object.fromEntries(new FormData(f));for(const k in v)v[k]=v[k].trim();if(Object.values(v).some(x=>!x))return;F[f.dataset.f](f.dataset,v)});
+  const v=Object.fromEntries(new FormData(f));for(const k in v)v[k]=v[k].trim();F[f.dataset.f](f.dataset,v)});
 document.addEventListener('change',e=>{
   if(e.target.id==='me'){S.me=e.target.value;commit()}
-  if(e.target.id==='file'&&e.target.files[0]){const rd=new FileReader();rd.onload=()=>{try{const d=JSON.parse(rd.result);
+  if(e.target.matches('.att input[type=file]')){addImgs(e.target.closest('.att'),[...e.target.files]);e.target.value=''}
+  if(e.target.id==='file'&&e.target.files[0]){const rd=new FileReader();rd.onload=async()=>{try{const d=JSON.parse(rd.result);
     if(!Array.isArray(d.projects)||!Array.isArray(d.members)||!d.members.length)throw 0;
-    if(confirm('Ganti semua data di perangkat ini dengan isi file tersebut?')){d.activity=d.activity||[];S=d;commit()}}catch(x){alert('File tidak valid. Pilih file hasil Ekspor dari aplikasi ini.')}};rd.readAsText(e.target.files[0])}
+    if(confirm('Ganti semua data di perangkat ini dengan isi file tersebut?')){d.activity=d.activity||[];const im=d.images||{};delete d.images;S=d;
+      for(const k in IMG)delete IMG[k];
+      for(const k in im)if(typeof im[k]==='string'&&im[k].startsWith('data:image/'))IMG[k]=im[k];
+      await idb('readwrite',s=>{s.clear();for(const k in IMG)s.put(IMG[k],k)});commit()}}catch(x){alert('File tidak valid. Pilih file hasil Ekspor dari aplikasi ini.')}};rd.readAsText(e.target.files[0])}
 });
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
+$('#lb').addEventListener('click',()=>$('#lb').close());
+
+/* ---------- tempel & seret gambar, seret kartu ---------- */
+const zoneOf=t=>t.closest?.('form')?.querySelector('.att')||(dlg.open?dlg.querySelector('.att'):document.querySelector('.post .att'));
+const clearDrop=()=>document.querySelectorAll('.dropping,.over').forEach(x=>x.classList.remove('dropping','over'));
+document.addEventListener('paste',e=>{const fs=[...(e.clipboardData?.files||[])].filter(f=>f.type.startsWith('image/'));if(!fs.length)return;
+  const z=zoneOf(e.target);if(z){e.preventDefault();addImgs(z,fs)}});
+let drag=null;
+document.addEventListener('dragstart',e=>{const c=e.target.closest?.('[data-card]');if(!c)return;drag={...c.dataset};e.dataTransfer.effectAllowed='move';e.dataTransfer.setData('text/plain',c.dataset.card);setTimeout(()=>c.classList.add('dragging'))});
+document.addEventListener('dragend',()=>{drag=null;clearDrop();document.querySelectorAll('.dragging').forEach(x=>x.classList.remove('dragging'))});
+document.addEventListener('dragover',e=>{
+  if(drag){const col=e.target.closest?.('[data-col]');clearDrop();if(col){e.preventDefault();col.classList.add('over')}return}
+  if([...e.dataTransfer.types].includes('Files')){e.preventDefault();clearDrop();const z=zoneOf(e.target);e.dataTransfer.dropEffect=z?'copy':'none';if(z)(z.closest('.post')||z.closest('form')).classList.add('dropping')}});
+document.addEventListener('dragleave',e=>{if(!e.relatedTarget)clearDrop()});
+document.addEventListener('drop',e=>{
+  if(drag){const col=e.target.closest?.('[data-col]');if(!col)return;e.preventDefault();
+    const cards=[...col.querySelectorAll('[data-card]:not(.dragging)')];let i=cards.findIndex(c=>{const r=c.getBoundingClientRect();return e.clientY<r.top+r.height/2});if(i<0)i=cards.length;
+    const {p,l,t}=findT(drag.p,drag.l,drag.card),dest=p?.lists.find(x=>x.id===col.dataset.col);drag=null;if(!t||!dest)return;
+    l.todos.splice(l.todos.indexOf(t),1);dest.todos.splice(i,0,t);if(dest!==l)log(p.id,`memindahkan "${t.title}" ke ${dest.name}`);commit();return}
+  if([...e.dataTransfer.types].includes('Files')){e.preventDefault();clearDrop();const z=zoneOf(e.target);if(z)addImgs(z,[...e.dataTransfer.files])}});
+
+/* ---------- popup @mention ---------- */
+const pop=document.createElement('div');pop.className='mpop';pop.hidden=true;let mp=null;
+const mClose=()=>{mp=null;pop.hidden=true};
+function mUpdate(el){const pos=el.selectionStart,m=/(^|\s)@([^\s@]*)$/.exec(el.value.slice(0,pos));if(!m)return mClose();
+  const q=m[2].toLowerCase(),items=S.members.filter(x=>x.name.toLowerCase().includes(q)).slice(0,6);if(!items.length)return mClose();
+  mp={el,start:pos-m[2].length-1,items,i:0};el.after(pop);pop.style.top=(el.offsetTop+el.offsetHeight+4)+'px';pop.style.left=el.offsetLeft+'px';mDraw()}
+function mDraw(){pop.hidden=false;pop.innerHTML=mp.items.map((m,i)=>`<button type="button" class="${i===mp.i?'on':''}" data-mi="${i}">${av(m.id)} ${esc(m.name)}</button>`).join('')}
+function mPick(i){const {el,start,items}=mp,n='@'+items[i].name+' ';el.value=el.value.slice(0,start)+n+el.value.slice(el.selectionStart);const c=start+n.length;mClose();el.focus();el.setSelectionRange(c,c)}
+pop.addEventListener('mousedown',e=>{e.preventDefault();const b=e.target.closest('[data-mi]');if(b&&mp)mPick(+b.dataset.mi)});
+document.addEventListener('input',e=>{if(e.target.matches?.('[data-m]'))mUpdate(e.target)});
+document.addEventListener('keydown',e=>{if(!mp)return;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();mp.i=(mp.i+(e.key==='ArrowDown'?1:mp.items.length-1))%mp.items.length;mDraw()}
+  else if(e.key==='Enter'||e.key==='Tab'){e.preventDefault();mPick(mp.i)}
+  else if(e.key==='Escape'){e.preventDefault();mClose()}},true);
+document.addEventListener('focusout',e=>{if(mp&&e.target===mp.el)mClose()});
+
 addEventListener('hashchange',render);
-render();
+loadImgs().then(()=>{gc();render()});
 </script>
 </body>
 </html>
