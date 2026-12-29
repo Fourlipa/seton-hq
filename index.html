@@ -210,7 +210,7 @@ const fTime=t=>new Date(t).toLocaleString('id-ID',{day:'numeric',month:'short',h
 const rel=s=>s===today()?'Hari ini':s===plus(1)?'Besok':fDate(s);
 
 function seed(){
-  const m=[['m1','Admin'],['m2','Desain'],['m3','Produksi'],['m4','Marketing']].map(([id,name],i)=>({id,name,color:PAL[i]}));
+  const m=[['m1','Admin'],['m2','Graha'],['m3','Elga'],['m4','Tria']].map(([id,name],i)=>({id,name,color:PAL[i]}));
   const t=(title,assignee,due,done)=>({id:uid(),title,assignee:assignee||'',due:due||'',done:!!done,notes:''});
   return {me:'m1',members:m,activity:[],projects:[
     {id:uid(),name:'Rilis Koleksi Baru',desc:'Dari desain sampai produk siap dijual.',color:PAL[0],
@@ -230,6 +230,7 @@ function seed(){
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.projects))S=seed();
+{const old={m2:'Desain',m3:'Produksi',m4:'Marketing'},nu={m2:'Graha',m3:'Elga',m4:'Tria'};S.members.forEach(m=>{if(old[m.id]===m.name)m.name=nu[m.id]})}
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Gagal menyimpan: penyimpanan browser penuh atau diblokir.')}};
 
 const P=id=>S.projects.find(p=>p.id===id);
