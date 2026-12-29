@@ -2,7 +2,9 @@
 <html lang="id">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#f5f2ec" media="(prefers-color-scheme:light)">
+<meta name="theme-color" content="#151412" media="(prefers-color-scheme:dark)">
 <title>set.on label — HQ</title>
 <meta name="description" content="Ruang kerja tim set.on label: proyek, tugas, pesan, dan jadwal.">
 <style>
@@ -179,16 +181,46 @@ dialog .bar{margin-top:18px}
   .todo{flex-wrap:wrap}
   .todo .tt{flex-basis:calc(100% - 30px)}
 }
+body.auth{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250' fill='none' stroke='%238d8578' stroke-opacity='.34' stroke-width='1.3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cg transform='translate(14 12) rotate(-12 12 12)'%3E%3Cpath d='M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-1 2-7 2-8 0Z'/%3E%3C/g%3E%3Cg transform='translate(84 6) rotate(10 12 12)'%3E%3Cpath d='M12 8c0-2 2-1.6 2-3.2a2 2 0 1 0-4 0M12 8l-8.6 6.4A1 1 0 0 0 4 16.2h16a1 1 0 0 0 .6-1.8Z'/%3E%3C/g%3E%3Cg transform='translate(150 20) rotate(-6 12 12)'%3E%3Cpath d='M9 3v3L7 9l2 2-4 10h14l-4-10 2-2-2-3V3M9 6c1 2 5 2 6 0'/%3E%3C/g%3E%3Cg transform='translate(48 70) rotate(14 12 12)'%3E%3Cpath d='M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/g%3E%3Cg transform='translate(118 78) rotate(-20 12 12)'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.5 8 21 19M8.5 16 21 5'/%3E%3C/g%3E%3Cg transform='translate(178 92) rotate(8 12 12)'%3E%3Cpath d='M3 18v-6l5 1 5 3 7 1a1 1 0 0 1 1 1v2H3ZM8 13l-1 2M11 14.6l-1 2'/%3E%3C/g%3E%3Cg transform='translate(10 132) rotate(8 12 12)'%3E%3Cpath d='M7 3h10l1 18h-4.5L12 9l-1.5 12H6ZM7 6h10'/%3E%3C/g%3E%3Cg transform='translate(78 142) rotate(0 12 12)'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Ccircle cx='10' cy='10' r='.8'/%3E%3Ccircle cx='14' cy='10' r='.8'/%3E%3Ccircle cx='10' cy='14' r='.8'/%3E%3Ccircle cx='14' cy='14' r='.8'/%3E%3C/g%3E%3Cg transform='translate(140 150) rotate(16 12 12)'%3E%3Cpath d='M8 3 3 6l2 4 2-1v12h10V9l2 1 2-4-5-3c-1 2-7 2-8 0Z'/%3E%3C/g%3E%3Cg transform='translate(196 170) rotate(-14 12 12)'%3E%3Cpath d='M12 8c0-2 2-1.6 2-3.2a2 2 0 1 0-4 0M12 8l-8.6 6.4A1 1 0 0 0 4 16.2h16a1 1 0 0 0 .6-1.8Z'/%3E%3C/g%3E%3Cg transform='translate(212 30) rotate(-8 12 12)'%3E%3Cpath d='M5 8h14l1 13H4ZM9 8V6a3 3 0 0 1 6 0v2'/%3E%3C/g%3E%3Cg transform='translate(44 196) rotate(10 12 12)'%3E%3Cpath d='M9 3v3L7 9l2 2-4 10h14l-4-10 2-2-2-3V3M9 6c1 2 5 2 6 0'/%3E%3C/g%3E%3Cg transform='translate(190 214) rotate(18 12 12)'%3E%3Ccircle cx='6' cy='6' r='3'/%3E%3Ccircle cx='6' cy='18' r='3'/%3E%3Cpath d='M8.5 8 21 19M8.5 16 21 5'/%3E%3C/g%3E%3Cg transform='translate(104 208) rotate(-10 12 12)'%3E%3Cpath d='M3 18v-6l5 1 5 3 7 1a1 1 0 0 1 1 1v2H3ZM8 13l-1 2M11 14.6l-1 2'/%3E%3C/g%3E%3C/svg%3E");background-size:250px}
+body.auth .top{background:var(--bg)}
+nav svg{display:none}
+@media (max-width:640px){
+  body{font-size:16px}
+  .top{backdrop-filter:none;background:var(--bg)}
+  .top-in{padding:10px 16px;gap:10px}
+  .brand{flex:1}
+  nav{position:fixed;left:0;right:0;bottom:0;z-index:6;flex:none;flex-wrap:nowrap;gap:0;justify-content:space-around;background:var(--card);border-top:1px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom))}
+  nav a{flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:11px;padding:6px 2px;border-radius:10px}
+  nav a.on{background:none;color:var(--acc)}
+  nav svg{display:block;width:22px;height:22px}
+  main{padding:20px 16px calc(96px + env(safe-area-inset-bottom))}
+  input[type=text],input[type=password],input[type=date],select,textarea{font-size:16px;padding:10px 12px}
+  .btn{min-height:40px}.btn.sm{min-height:34px}
+  .todo input[type=checkbox],.kc-t input{width:22px;height:22px}
+  .todo{padding:10px 0}
+  .stat{padding:12px}.stat b{font-size:22px}
+  .grid{grid-template-columns:1fr}.proj p{min-height:0}.newproj{min-height:70px}
+  .board{margin:0 -16px;padding:2px 16px 14px;scroll-snap-type:x mandatory;scroll-padding:16px}
+  .col{flex-basis:82vw;scroll-snap-align:start}
+  .newcol{flex-basis:40vw}
+  .list{padding:14px}.post{padding:16px}
+  .act{flex-wrap:wrap}.act time{margin-left:32px;flex-basis:100%}
+  .member{flex-wrap:wrap}
+  .att>span:not(.thumbs):not(.th){display:none}
+  .login{margin-top:5vh;padding:22px}
+  dialog:not(#lb){margin:auto 0 0;width:100%;max-width:100%;border-radius:18px 18px 0 0;border-width:1px 0 0;max-height:88dvh;padding:20px 16px calc(20px + env(safe-area-inset-bottom))}
+  dialog .bar .btn{flex:1}
+}
 </style>
 </head>
 <body>
 <header class="top"><div class="top-in">
   <a class="brand" href="#/">set<i>.</i>on <span>label</span></a>
   <nav id="nav">
-    <a href="#/" data-n="">Beranda</a>
-    <a href="#/me" data-n="me">Tugas Saya</a>
-    <a href="#/activity" data-n="activity">Aktivitas</a>
-    <a href="#/team" data-n="team">Tim &amp; Data</a>
+    <a href="#/" data-n=""><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11 12 3l9 8v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1Z"/></svg>Beranda</a>
+    <a href="#/me" data-n="me"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></svg>Tugas Saya</a>
+    <a href="#/activity" data-n="activity"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>Aktivitas</a>
+    <a href="#/team" data-n="team"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0M16 4.8a3.5 3.5 0 0 1 0 6.4M18 14.5a6.5 6.5 0 0 1 3.5 5.5"/></svg>Tim &amp; Data</a>
   </nav>
   <div class="who" id="who"></div>
 </div></header>
@@ -426,7 +458,7 @@ function vLogin(){
   <p class="err" id="lg_err" role="alert"></p><button class="btn primary" style="width:100%">Masuk</button></form></div>`;
 }
 function render(){
-  const u=authed();$('#nav').hidden=!u;
+  const u=authed();$('#nav').hidden=!u;document.body.classList.toggle('auth',!u);
   if(!u){$('#who').innerHTML='';app.innerHTML=vLogin();$('#lg_id').focus();return}
   S.me=u.id;
   const r=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
