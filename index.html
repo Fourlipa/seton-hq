@@ -55,7 +55,11 @@ h3{font-size:15px;margin:0}
 .bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .bar .sp{flex:1}
 
-input[type=text],input[type=date],select,textarea{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;width:100%}
+[hidden]{display:none!important}
+.login{max-width:380px;margin:8vh auto 0;padding:28px}
+.login label{display:block;font-size:13px;font-weight:600;margin:12px 0 4px}
+.err{color:var(--bad);font-size:13px;min-height:20px;margin:8px 0}
+input[type=text],input[type=password],input[type=date],select,textarea{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:8px 10px;width:100%}
 textarea{min-height:110px;resize:vertical}
 select.inline{width:auto;padding:5px 8px;font-size:13px}
 
@@ -174,7 +178,6 @@ dialog .bar{margin-top:18px}
   .day{grid-template-columns:1fr;gap:4px}
   .todo{flex-wrap:wrap}
   .todo .tt{flex-basis:calc(100% - 30px)}
-  .who span{display:none}
 }
 </style>
 </head>
@@ -187,7 +190,7 @@ dialog .bar{margin-top:18px}
     <a href="#/activity" data-n="activity">Aktivitas</a>
     <a href="#/team" data-n="team">Tim &amp; Data</a>
   </nav>
-  <label class="who"><span>Masuk sebagai</span> <select id="me" class="inline" aria-label="Masuk sebagai"></select></label>
+  <div class="who" id="who"></div>
 </div></header>
 <main id="app"></main>
 <dialog id="dlg"></dialog>
@@ -231,6 +234,9 @@ let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.projects))S=seed();
 {const old={m2:'Desain',m3:'Produksi',m4:'Marketing'},nu={m2:'Graha',m3:'Elga',m4:'Tria'};S.members.forEach(m=>{if(old[m.id]===m.name)m.name=nu[m.id]})}
+const AK='seton-hq-auth',PW='ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f';
+const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
+const authed=()=>M(localStorage.getItem(AK));
 const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){alert('Gagal menyimpan: penyimpanan browser penuh atau diblokir.')}};
 
 const P=id=>S.projects.find(p=>p.id===id);
@@ -401,7 +407,7 @@ function vActivity(){
 }
 function vTeam(){
   return `<h1>Tim &amp; Data</h1><p class="sub">Kelola anggota tim dan cadangan data.</p>
-  <section class="card list"><div class="list-h"><h2>Anggota</h2><span style="flex:1"></span><button class="btn sm primary" data-a="newMember">+ Anggota</button></div>
+  <section class="card list"><div class="list-h"><h2>Anggota</h2><small>ID login = nama anggota</small><span style="flex:1"></span><button class="btn sm primary" data-a="newMember">+ Anggota</button></div>
   ${S.members.map(m=>{const n=allTodos().filter(x=>x.t.assignee===m.id&&!x.t.done).length;return `<div class="member">${av(m.id,1)}<b>${esc(m.name)}</b><span class="meta">${n} tugas terbuka</span>
     <button class="btn ghost sm" ${da({a:'editMember',m:m.id})}>Ubah</button>${S.members.length>1?`<button class="btn ghost sm danger" ${da({a:'delMember',m:m.id})}>Hapus</button>`:''}</div>`}).join('')}
   </section>
@@ -412,7 +418,17 @@ function vTeam(){
   </section>`;
 }
 
+function vLogin(){
+  return `<div class="login card"><div class="brand" style="font-size:28px">set<i>.</i>on <span>label</span></div>
+  <h1 style="font-size:22px;margin:18px 0 4px">Masuk</h1><p class="sub" style="margin-bottom:8px">Gunakan nama Anda sebagai ID.</p>
+  <form data-f="login"><label for="lg_id">ID</label><input type="text" id="lg_id" name="id" autocomplete="username" autocapitalize="none" required>
+  <label for="lg_pw">Kata sandi</label><input type="password" id="lg_pw" name="pw" autocomplete="current-password" required>
+  <p class="err" id="lg_err" role="alert"></p><button class="btn primary" style="width:100%">Masuk</button></form></div>`;
+}
 function render(){
+  const u=authed();$('#nav').hidden=!u;
+  if(!u){$('#who').innerHTML='';app.innerHTML=vLogin();$('#lg_id').focus();return}
+  S.me=u.id;
   const r=location.hash.replace(/^#\/?/,'').split('/').filter(Boolean);
   let h;
   if(!r.length)h=vHome();
@@ -423,8 +439,7 @@ function render(){
   else h='<div class="empty">Halaman tidak ditemukan. <a href="#/">Kembali ke beranda</a></div>';
   app.innerHTML=h;
   document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.dataset.n===(r[0]==='p'?'':r[0]||'')));
-  if(!M(S.me))S.me=S.members[0].id;
-  $('#me').innerHTML=S.members.map(m=>`<option value="${m.id}" ${m.id===S.me?'selected':''}>${esc(m.name)}</option>`).join('');
+  $('#who').innerHTML=`${av(u.id)} <b style="color:var(--ink)">${esc(u.name)}</b> <button class="btn sm" data-a="logout">Keluar</button>`;
 }
 
 /* ---------- dialog form ---------- */
@@ -469,6 +484,7 @@ const A={
   newMember(){form('Anggota baru',[{n:'name',label:'Nama',req:1}],v=>{S.members.push({id:uid(),name:v.name,color:PAL[S.members.length%PAL.length]});commit()})},
   editMember(d){const m=M(d.m);form('Ubah anggota',[{n:'name',label:'Nama',v:m.name,req:1}],v=>{m.name=v.name;commit()})},
   delMember(d){const m=M(d.m);if(confirm(`Hapus ${m.name} dari tim? Tugasnya akan menjadi belum ditugaskan.`)){S.members=S.members.filter(x=>x!==m);allTodos().forEach(x=>{if(x.t.assignee===m.id)x.t.assignee=''});commit()}},
+  logout(){localStorage.removeItem(AK);render()},
   view(d){S.view=d.v;commit()},
   pick(d,el){el.parentNode.querySelector('input[type=file]').click()},
   rmImg(d,el){const z=el.closest('.att');setAtt(z,ids(z.querySelector('[name=imgs]').value).filter(i=>i!==d.i))},
@@ -480,6 +496,9 @@ const A={
 const F={
   addTodo(d,v){const {title}=v;if(!title)return;P(d.p).lists.find(x=>x.id===d.l).todos.push({id:uid(),title,assignee:'',due:'',done:false,notes:''});log(d.p,`menambah tugas "${title}"`);commit();
     document.querySelector(`form[data-l="${d.l}"] input`)?.focus()},
+  async login(d,v){const m=S.members.find(x=>x.name.toLowerCase()===v.id.toLowerCase()),h=await sha(v.pw);
+    if(m&&h===(m.pw||PW)){localStorage.setItem(AK,m.id);S.me=m.id;save();if(location.hash&&location.hash!=='#/')location.hash='#/';else render()}
+    else $('#lg_err').textContent='ID atau kata sandi salah.'},
   addCmt(d,v){const im=ids(v.imgs);if(!v.body&&!im.length)return;const m=P(d.p).messages.find(x=>x.id===d.m);m.comments.push({author:S.me,body:v.body,imgs:im,at:Date.now()});log(d.p,`mengomentari "${m.title}"`);commit()}
 };
 document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(el&&A[el.dataset.a])A[el.dataset.a](el.dataset,el)});
