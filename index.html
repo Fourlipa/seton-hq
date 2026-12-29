@@ -246,25 +246,12 @@ const rel=s=>s===today()?'Hari ini':s===plus(1)?'Besok':fDate(s);
 
 function seed(){
   const m=[['m1','Admin'],['m2','Graha'],['m3','Elga'],['m4','Tria']].map(([id,name],i)=>({id,name,color:PAL[i]}));
-  const t=(title,assignee,due,done)=>({id:uid(),title,assignee:assignee||'',due:due||'',done:!!done,notes:''});
-  return {me:'m1',members:m,activity:[],projects:[
-    {id:uid(),name:'Rilis Koleksi Baru',desc:'Dari desain sampai produk siap dijual.',color:PAL[0],
-     lists:[
-      {id:uid(),name:'Desain',todos:[t('Finalisasi moodboard & palet warna','m2',plus(-2),true),t('Tech pack tiap artikel','m2',plus(3)),t('Desain hangtag & label','m2',plus(6))]},
-      {id:uid(),name:'Produksi',todos:[t('Pesan sampel ke vendor','m3',plus(-1)),t('Quality check sampel','m3',plus(8)),t('Konfirmasi jumlah produksi','m1',plus(10))]}],
-     messages:[{id:uid(),title:'Selamat datang di HQ set.on',author:'m1',at:Date.now()-36e5,body:'Semua pekerjaan tim kita catat di sini.\n\nData di bawah ini hanya contoh — silakan ubah atau hapus sesuai kebutuhan.',comments:[]}],
-     events:[{id:uid(),title:'Photoshoot lookbook',date:plus(12),note:''}]},
-    {id:uid(),name:'Konten & Campaign',desc:'Kalender konten, iklan, dan kolaborasi.',color:PAL[1],
-     lists:[{id:uid(),name:'Minggu ini',todos:[t('Susun kalender konten Instagram','m4',plus(1)),t('Brief foto produk','m4',plus(2)),t('Tulis caption teaser','m4',plus(4))]}],
-     messages:[],events:[{id:uid(),title:'Teaser tayang',date:plus(7),note:''}]},
-    {id:uid(),name:'Operasional',desc:'Stok, pengiriman, dan layanan pelanggan.',color:PAL[4],
-     lists:[{id:uid(),name:'Rutin',todos:[t('Rekap stok mingguan','m1',plus(5)),t('Cek pesanan yang belum dikirim','m1',today())]}],
-     messages:[],events:[]}
-  ]};
+  return {me:'m1',members:m,activity:[],projects:[],cleared1:true};
 }
 let S;
 try{S=JSON.parse(localStorage.getItem(KEY))}catch(e){}
 if(!S||!Array.isArray(S.projects))S=seed();
+if(!S.cleared1){S.projects=[];S.activity=[];S.cleared1=true;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
 {const old={m2:'Desain',m3:'Produksi',m4:'Marketing'},nu={m2:'Graha',m3:'Elga',m4:'Tria'};S.members.forEach(m=>{if(old[m.id]===m.name)m.name=nu[m.id]})}
 const AK='seton-hq-auth',PW='ef797c8118f02dfb649607dd5d3f8c7623048c9c063d532cc95c5ed7a898a64f';
 const sha=async t=>[...new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t)))].map(b=>b.toString(16).padStart(2,'0')).join('');
@@ -445,7 +432,7 @@ function vTeam(){
   </section>
   <section class="card list"><h2>Data</h2>
     <p class="note" style="margin:10px 0 14px">Data tersimpan di browser perangkat ini saja. Untuk memindahkan atau membagikan ke anggota lain, <b>Ekspor</b> lalu <b>Impor</b> file-nya di perangkat tujuan.</p>
-    <div class="bar"><button class="btn" data-a="export">Ekspor data (.json)</button><button class="btn" data-a="import">Impor data</button><span class="sp"></span><button class="btn danger" data-a="reset">Reset ke contoh</button></div>
+    <div class="bar"><button class="btn" data-a="export">Ekspor data (.json)</button><button class="btn" data-a="import">Impor data</button><span class="sp"></span><button class="btn danger" data-a="reset">Hapus semua data</button></div>
     <input type="file" id="file" accept="application/json,.json" hidden>
   </section>`;
 }
@@ -523,7 +510,7 @@ const A={
   zoom(d){if(!IMG[d.i])return;$('#lb img').src=IMG[d.i];$('#lb').showModal()},
   export(){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({...S,images:IMG})],{type:'application/json'}));a.download=`seton-hq-${today()}.json`;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1e3)},
   import(){$('#file').click()},
-  reset(){if(confirm('Hapus semua data di perangkat ini dan kembali ke data contoh? Tindakan ini tidak bisa dibatalkan.')){S=seed();for(const k in IMG)delete IMG[k];idb('readwrite',s=>s.clear());commit()}}
+  reset(){if(confirm('Hapus semua data di perangkat ini (proyek, tugas, pesan, gambar)? Tindakan ini tidak bisa dibatalkan.')){S=seed();for(const k in IMG)delete IMG[k];idb('readwrite',s=>s.clear());commit()}}
 };
 const F={
   addTodo(d,v){const {title}=v;if(!title)return;P(d.p).lists.find(x=>x.id===d.l).todos.push({id:uid(),title,assignee:'',due:'',done:false,notes:''});log(d.p,`menambah tugas "${title}"`);commit();
